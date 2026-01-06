@@ -16,6 +16,10 @@ public class App {
             config.enforceForeignKeys(true);
             Connection c = DriverManager.getConnection("jdbc:sqlite:todo_klein_org.db", config.toProperties());
             Statement st = c.createStatement();
+
+            // Datensatz einfügen 
+            String sql = "INSERT INTO priority(value, description) values (10, \"sehr unwichtig\")";
+            st.execute(sql);
             ResultSet rs = st.executeQuery("select * from priority");
             while (rs.next()) {
                 System.out.println(rs.getInt(1) + " " + rs.getInt(2) + " " + rs.getString(3));
