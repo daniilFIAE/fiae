@@ -23,7 +23,7 @@ deploy:
     script:
         - mvn package
     tags: 
-        - mmbbs2 
+        - mmbbs3 
     only:
         - master
     artifacts:
@@ -38,4 +38,4 @@ docker build:
     - docker info
     - docker build  .
   tags:
-    - mmbbs2
+    - mmbbs3
