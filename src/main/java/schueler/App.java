@@ -8,8 +8,9 @@ import java.sql.Statement;
 import org.sqlite.SQLiteConfig;
 
 public class App {
-    
+
     public static void main(String[] args) {
+        System.out.println("Test");
         try {
             Class.forName("org.sqlite.JDBC");
             SQLiteConfig config = new SQLiteConfig();
@@ -17,7 +18,7 @@ public class App {
             Connection c = DriverManager.getConnection("jdbc:sqlite:todo_klein_org.db", config.toProperties());
             Statement st = c.createStatement();
 
-            // Datensatz einfügen 
+            // Datensatz einfügen
             String sql = "INSERT INTO priority(value, description) values (10, \"sehr unwichtig\")";
             st.execute(sql);
             ResultSet rs = st.executeQuery("select * from priority");
