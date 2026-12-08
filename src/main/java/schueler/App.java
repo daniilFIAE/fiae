@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+
 import org.sqlite.SQLiteConfig;
 
 public class App {
@@ -13,6 +14,7 @@ public class App {
         System.out.println("Test");
         System.out.println("Hallo");
         System.out.println("huhu");
+        System.out.println("Hello World!");
         try {
             Class.forName("org.sqlite.JDBC");
             SQLiteConfig config = new SQLiteConfig();
