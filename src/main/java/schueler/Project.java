@@ -14,33 +14,42 @@ public class Project extends Entity {
 
     @Override
     public String getCreateStatement() {
-        return null;
+        return "INSERT INTO project (name) VALUES ('" + getName() + "')";
     }
 
     @Override
     public String getUpdateStatement() {
-        return null;
+        return "UPDATE project SET name = '" + getName() + "' WHERE id = " + getId();
     }
 
     @Override
     public String getDeleteStatement() {
-        return null;
+        return "DELETE FROM project WHERE id = " + getId();
     }
 
     @Override
     public String getReadStatement() {
-        return null;
+        return "SELECT * FROM project WHERE id = " + getId();
     }
 
     @Override
     public String getReadAllStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return "SELECT * FROM project";
     }
 
     @Override
     public void setEntity(ResultSet rs) throws SQLException {
         setId(rs.getInt("id"));
         setName(rs.getString("name"));
+    }
+
+    @Override
+    public void parseJSON(String jason) {
+
+    }
+
+    @Override
+    public String toJASON() {
+        return "";
     }
 }

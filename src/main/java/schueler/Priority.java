@@ -4,7 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class Priority extends Entity{
-    
+
     private int value;
 
     public Priority(int value,String name) {
@@ -23,27 +23,29 @@ public class Priority extends Entity{
 
     @Override
     public String getCreateStatement() {
-        return "insert into priority (value, description) values (" + value + ", '" + getName().replace("'", "''") + "');";
+        return String.format("INSERT INTO priority(value, description) VALUES (%d, '%s')",
+                getValue(), getName());
     }
 
     @Override
     public String getUpdateStatement() {
-        return "update priority set value=" + value + ", description='" + getName().replace("'", "''") + "' where id=" + getId() + ";";
+        return String.format("UPDATE priority SET value = %d, description = '%s' WHERE id = %d",
+                getValue(), getName(), getId());
     }
 
     @Override
     public String getDeleteStatement() {
-        return "delete from priority where id=" + getId() + ";";
+        return String.format("DELETE FROM priority WHERE id = %d", getId());
     }
 
     @Override
     public String getReadStatement() {
-        return "select * from priority where id=" + getId() + ";";
+        return String.format("SELECT * FROM priority WHERE id = %d", getId());
     }
 
     @Override
     public String getReadAllStatement() {
-        return "select * from priority;";
+        return "SELECT * FROM priority";
     }
 
     @Override
@@ -51,5 +53,15 @@ public class Priority extends Entity{
         setId(rs.getInt("id"));
         setValue(rs.getInt("value"));
         setName(rs.getString("description"));
+    }
+
+    @Override
+    public void parseJSON(String jason) {
+
+    }
+
+    @Override
+    public String toJASON() {
+        return "";
     }
 }

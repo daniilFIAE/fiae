@@ -34,4 +34,6 @@ public abstract class Entity {
     public abstract String getReadStatement();
     public abstract String getReadAllStatement();
     public abstract void setEntity(ResultSet rs) throws SQLException;
+    public abstract void parseJSON (String jason);
+    public abstract String toJASON();
 }

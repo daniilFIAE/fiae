@@ -107,4 +107,14 @@ public class Task extends Entity {
         }
     }
 
+    @Override
+    public void parseJSON(String jason) {
+
+    }
+
+    @Override
+    public String toJASON() {
+        return "";
+    }
+
 }
