@@ -20,31 +20,28 @@ public class Priority extends Entity{
 
     @Override
     public String getCreateStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return String.format("INSERT INTO priority(value, description) VALUES (%d, '%s')",
+                getValue(), getName());
     }
 
     @Override
     public String getUpdateStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return String.format("UPDATE priority SET value = %d, description = '%s' WHERE id = %d",
+                getValue(), getName(), getId());
     }
 
     @Override
     public String getDeleteStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return String.format("DELETE FROM priority WHERE id = %d", getId());
     }
 
     @Override
     public String getReadStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return String.format("SELECT * FROM priority WHERE id = %d", getId());
     }
 
     @Override
     public String getReadAllStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return "SELECT * FROM priority";
     }
 }
