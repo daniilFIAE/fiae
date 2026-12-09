@@ -1,5 +1,9 @@
 package schueler;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class Task extends Entity {
@@ -71,6 +75,36 @@ public class Task extends Entity {
     @Override
     public String getReadAllStatement() {
         return "select * from task";
+    }
+
+    @Override
+    public void setEntity(ResultSet rs) throws SQLException {
+        setId(rs.getInt("id"));
+        setName(rs.getString("title"));
+
+        // Fremdschluessel: ResultSet enthaelt nur die IDs, nicht die Objekte
+        int proId = rs.getInt("proId");
+        if (rs.wasNull()) {
+            project = null;
+        } else {
+            project = new Project(null);
+            project.setId(proId);
+        }
+
+        int priId = rs.getInt("priId");
+        if (rs.wasNull()) {
+            priority = null;
+        } else {
+            priority = new Priority(0, null);
+            priority.setId(priId);
+        }
+
+        String d = rs.getString("date");
+        try {
+            date = d == null ? null : new SimpleDateFormat("yyyy-MM-dd").parse(d);
+        } catch (ParseException e) {
+            throw new SQLException("Ungueltiges Datum: " + d, e);
+        }
     }
 
 }

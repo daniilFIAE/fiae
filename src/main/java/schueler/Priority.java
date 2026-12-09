@@ -1,5 +1,8 @@
 package schueler;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 public class Priority extends Entity{
     
     private int value;
@@ -20,31 +23,33 @@ public class Priority extends Entity{
 
     @Override
     public String getCreateStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return "insert into priority (value, description) values (" + value + ", '" + getName().replace("'", "''") + "');";
     }
 
     @Override
     public String getUpdateStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return "update priority set value=" + value + ", description='" + getName().replace("'", "''") + "' where id=" + getId() + ";";
     }
 
     @Override
     public String getDeleteStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return "delete from priority where id=" + getId() + ";";
     }
 
     @Override
     public String getReadStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return "select * from priority where id=" + getId() + ";";
     }
 
     @Override
     public String getReadAllStatement() {
-        // TODO Auto-generated method stub
-        return null;
+        return "select * from priority;";
+    }
+
+    @Override
+    public void setEntity(ResultSet rs) throws SQLException {
+        setId(rs.getInt("id"));
+        setValue(rs.getInt("value"));
+        setName(rs.getString("description"));
     }
 }

@@ -37,4 +37,10 @@ public class Project extends Entity {
         // TODO Auto-generated method stub
         return null;
     }
+
+    @Override
+    public void setEntity(ResultSet rs) throws SQLException {
+        setId(rs.getInt("id"));
+        setName(rs.getString("name"));
+    }
 }

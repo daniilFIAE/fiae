@@ -1,5 +1,8 @@
 package schueler;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 public abstract class Entity {
 
     private String name;
@@ -30,4 +33,5 @@ public abstract class Entity {
     public abstract String getDeleteStatement();
     public abstract String getReadStatement();
     public abstract String getReadAllStatement();
+    public abstract void setEntity(ResultSet rs) throws SQLException;
 }
