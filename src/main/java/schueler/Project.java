@@ -36,4 +36,19 @@ public class Project extends Entity {
     public String getReadAllStatement() {
         return "SELECT * FROM project";
     }
+
+    @Override
+    public void setEntity(ResultSet rs) {
+
+    }
+
+    @Override
+    public void parseJSON(String jason) {
+
+    }
+
+    @Override
+    public String toJASON() {
+        return "";
+    }
 }
