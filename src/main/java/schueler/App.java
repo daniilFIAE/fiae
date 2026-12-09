@@ -11,6 +11,8 @@ public class App {
 
     public static void main(String[] args) {
         System.out.println("Test");
+        System.out.println("Hallo");
+        System.out.println("huhu");
         try {
             Class.forName("org.sqlite.JDBC");
             SQLiteConfig config = new SQLiteConfig();
