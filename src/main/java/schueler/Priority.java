@@ -1,7 +1,9 @@
 package schueler;
 
+import java.sql.ResultSet;
+
 public class Priority extends Entity{
-    
+
     private int value;
 
     public Priority(int value,String name) {
@@ -43,5 +45,20 @@ public class Priority extends Entity{
     @Override
     public String getReadAllStatement() {
         return "SELECT * FROM priority";
+    }
+
+    @Override
+    public void setEntity(ResultSet rs) {
+
+    }
+
+    @Override
+    public void parseJSON(String jason) {
+
+    }
+
+    @Override
+    public String toJASON() {
+        return "";
     }
 }

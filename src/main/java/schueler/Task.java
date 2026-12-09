@@ -1,5 +1,6 @@
 package schueler;
 
+import java.sql.ResultSet;
 import java.util.Date;
 
 public class Task extends Entity {
@@ -71,6 +72,21 @@ public class Task extends Entity {
     @Override
     public String getReadAllStatement() {
         return "select * from task";
+    }
+
+    @Override
+    public void setEntity(ResultSet rs) {
+
+    }
+
+    @Override
+    public void parseJSON(String jason) {
+
+    }
+
+    @Override
+    public String toJASON() {
+        return "";
     }
 
 }
